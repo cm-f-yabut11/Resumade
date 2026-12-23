@@ -8,11 +8,14 @@ const SITE = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || '').rep
 // Fills in absolute URLs and the Ko-fi link, and writes robots.txt and sitemap.xml.
 const seo = () => ({
   name: 'seo',
-  transformIndexHtml(html) {
-    // Without a site address, drop the tags that need one instead of publishing wrong URLs.
-    if (!SITE) html = html.replace(/^.*%SITE_URL%.*\n/gm, '');
-    html = html.replaceAll('%SITE_URL%', SITE);
-    return html.replace(/<!--kofi-->([\s\S]*?)<!--\/kofi-->/g, (m, inner) => (KOFI_URL ? inner.replaceAll('%KOFI_URL%', KOFI_URL) : ''));
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      // Without a site address, drop the tags that need one instead of publishing wrong URLs.
+      if (!SITE) html = html.replace(/^.*%SITE_URL%.*\n/gm, '');
+      html = html.replaceAll('%SITE_URL%', SITE);
+      return html.replace(/<!--kofi-->([\s\S]*?)<!--\/kofi-->/g, (m, inner) => (KOFI_URL ? inner.replaceAll('%KOFI_URL%', KOFI_URL) : ''));
+    }
   },
   generateBundle() {
     const emit = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
