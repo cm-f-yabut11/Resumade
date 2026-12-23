@@ -7,6 +7,7 @@ import TemplateSelector from './components/TemplateSelector/TemplateSelector.jsx
 import PhotoControl from './components/PhotoControl/PhotoControl.jsx';
 import DownloadControls from './components/DownloadControls/DownloadControls.jsx';
 import Splitter from './components/Splitter/Splitter.jsx';
+import { KOFI_URL } from './site.js';
 const h = React.createElement;
 
 const WIDTH_KEY = 'resumade:editor-width', DEFAULT_W = 460;
@@ -14,7 +15,7 @@ const readWidth = () => { try { const v = +localStorage.getItem(WIDTH_KEY); if (
 
 const svg = (...kids) => h('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, ...kids);
 const SUN = svg(h('circle', { cx: 12, cy: 12, r: 4 }), h('path', { d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' }));
-const MOON = svg(h('path', { d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' }));
+const MOON = svg(h('path', { d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' }));const CUP = svg(h('path', { d: 'M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1a3 3 0 0 1 0 6h-1M8 2v2M12 2v2' }));
 
 export default function App() {
   const [d, setD] = useState(load), [tab, setTab] = useState('edit'), [ask, setAsk] = useState(false), [saved, setSaved] = useState(''), [msg, setMsg] = useState(null);
@@ -34,6 +35,7 @@ export default function App() {
   return h('div', { className: 'app' },
     h('header', { className: 'top hd' }, h('h1', { className: 'brand' }, 'Resumade'),
       h('span', { className: 'cnt', role: 'status' }, saved), h('span', { className: 'sp' }),
+      KOFI_URL && h('a', { className: 'btn kofi', href: KOFI_URL, target: '_blank', rel: 'noopener noreferrer', title: 'Tip me on Ko-fi', 'aria-label': 'Tip me on Ko-fi' }, CUP, 'Tip me'),
       h(TemplateSelector, { value: d.template, onChange: v => setD(o => ({ ...o, template: v })) }),
       h(PhotoControl, { d, setD }),
       h(DownloadControls, { d, onMessage: setMsg }),

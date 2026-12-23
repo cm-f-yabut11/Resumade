@@ -13,6 +13,11 @@ React + Vite, frontend only. No backend, no database, no accounts, no AI. Resume
 4. Publish Directory: `dist`
 (`render.yaml` in this folder holds the same settings if you prefer a Blueprint.)
 
+## SEO and tips
+- Ko-fi: put your username in `src/site.js`. The buttons are plain links, so no Ko-fi script runs on the site.
+- Canonical links, social preview tags and `sitemap.xml` use `RENDER_EXTERNAL_URL` automatically on Render. With a custom domain, add the environment variable `SITE_URL` (for example `https://yourdomain.com`) and redeploy.
+- After deploying, add the site in Google Search Console and submit `/sitemap.xml`.
+
 ## Structure
 - `src/schema.js` the single resume data structure, validation, ordering
 - `src/components/` editor forms, live preview, template selector, download controls

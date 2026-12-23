@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { SECTIONS, norm, viewOf } from '../../schema.js';
 import { Personal, List, OJTPersonal, Objective, OjtReq } from './forms.jsx';
+import { KOFI_URL } from '../../site.js';
 const h = React.createElement;
 
 export default function ResumeEditor({ d, setD, onMessage }) {
@@ -32,5 +33,7 @@ export default function ResumeEditor({ d, setD, onMessage }) {
       : h('div', null, h('p', { className: 'hint' }, 'Save a .json backup from the Download menu, then restore it here.'),
         h('input', { type: 'file', accept: 'application/json,.json', ref: fileRef, hidden: true, onChange: restore, 'aria-label': 'Choose backup file' }),
         h('button', { className: 'btn sm', type: 'button', onClick: () => fileRef.current.click() }, 'Restore from backup'))),
-    h('p', { className: 'priv' }, 'Privacy: everything you type is stored only in this browser. Nothing is sent to a server, and no AI writes or edits your content.'));
+    h('p', { className: 'priv' }, 'Privacy: everything you type is stored only in this browser. Nothing is sent to a server, and no AI writes or edits your content.'),
+    h('p', { className: 'priv links' }, h('a', { href: '/about.html' }, 'About Resumade'),
+      KOFI_URL && h('a', { href: KOFI_URL, target: '_blank', rel: 'noopener noreferrer' }, 'Tip me on Ko-fi :)')));
 }

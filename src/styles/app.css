@@ -16,7 +16,7 @@ button{font:inherit;cursor:pointer}
 .app{display:grid;grid-template-rows:auto 1fr;height:100%}
 
 /* header */
-header.top{display:flex;align-items:center;gap:12px 14px;padding:12px 24px;flex-wrap:wrap;background:var(--hdr);color:var(--hdrink)}
+header.top{display:flex;align-items:center;gap:12px 10px;padding:12px 24px;flex-wrap:wrap;background:var(--hdr);color:var(--hdrink)}
 .brand{font:400 32px/1 var(--f1);margin:0 6px 0 0;color:var(--hdrink)}
 .sp{flex:1}
 .hd .cnt{color:var(--hdrmute)}
@@ -36,6 +36,7 @@ header.top{display:flex;align-items:center;gap:12px 14px;padding:12px 24px;flex-
 .hd .btn.dng{--fg:#FFB4AB}
 .hd .btn.pri{background:var(--sky);border-color:var(--sky);color:#2F4156;font-weight:600}
 .hd .btn.pri:hover:not(:disabled){background:#fff;border-color:#fff;color:#2F4156}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap}.links a{color:var(--ink)}
 .btn.ic{width:40px;padding:0;display:grid;place-items:center}
 .seg{display:flex;border:1px solid var(--hdrink);border-radius:4px;overflow:hidden}
 .seg button{border:0;background:transparent;color:var(--hdrink);padding:8px 14px;min-height:38px;font-weight:500}
@@ -171,3 +172,6 @@ details.sec[open]>summary::after{margin-top:3px;transform:rotate(-135deg)}
  .btn,.split,.split::after{transition:background .15s,color .15s,border-color .15s}
  details.sec>summary::after{transition:transform .18s}
 }
+.hd .btn.kofi{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#72a4f2;border-color:#72a4f2;color:#121B24;font-weight:600}
+.hd .btn.kofi:hover{background:#94baf5;border-color:#94baf5;color:#121B24}
+@media (max-width:900px){.hd .btn.kofi{order:1}}

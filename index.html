@@ -2,11 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Resumade: free resume builder</title>
-<meta name="description" content="Resumade is a privacy-first resume builder. Your data stays in your browser. No AI, no accounts.">
+<title>Free Resume Builder, No Sign-Up (PDF &amp; Word) | Resumade</title>
+<meta name="description" content="Make a resume or OJT resume free. ATS-friendly template, PDF and Word download, no account and no AI. Your data stays in your browser.">
+<link rel="canonical" href="%SITE_URL%/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resumade">
+<meta property="og:title" content="Free Resume Builder, No Sign-Up (PDF &amp; Word) | Resumade">
+<meta property="og:description" content="Make a resume or OJT resume free. ATS-friendly template, PDF and Word download, no account and no AI. Your data stays in your browser.">
+<meta property="og:url" content="%SITE_URL%/">
+<meta property="og:image" content="%SITE_URL%/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232F4156'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F5EFEB'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap">
@@ -14,9 +25,12 @@
 // Set the theme before first paint so there is no light/dark flash.
 try{var t=localStorage.getItem('resumade:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}
 </script>
+<meta name="theme-color" content="#2F4156">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resumade", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Make a resume or OJT resume free. ATS-friendly template, PDF and Word download, no account and no AI. Your data stays in your browser.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"}}</script>
 </head>
 <body>
 <div id="root"></div>
+<noscript><h1>Resumade: free resume builder</h1><p>Make a resume or OJT resume free. ATS-friendly template, PDF and Word download, no account and no AI. Your data stays in your browser. Turn on JavaScript to use the builder, or <a href="/about.html">read about Resumade</a>.</p></noscript>
 <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
